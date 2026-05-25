@@ -77,16 +77,16 @@ const questions = [
   },
   // 面向三：計畫紀律 / 信念持守度（Q9–Q12）
   {
-    text: "你已決定要報名某課程／健身房，預算和時間都安排好了。報名前一天看到一篇文章說這方法效果不好，你會：",
+    text: "你研究許久後決定要轉職到某個新領域，已經開始準備（學新技能、聯絡業界人脈）。最近有兩個朋友都跟你說「現在工作變難找，要不要再想想」，你會：",
     options: [
-      { text: "繼續報名，反正自己評估過了", score: 1 },
-      { text: "看看其他資料確認，沒問題就照原計畫", score: 2 },
-      { text: "暫停一下，回頭重新評估要不要改方案", score: 3 },
-      { text: "直接取消，再找其他選項", score: 4 },
+      { text: "謝謝提醒，繼續按原計畫執行", score: 1 },
+      { text: "認真聽完，覺得沒新理由就照舊", score: 2 },
+      { text: "暫停腳步，重新評估是否要轉", score: 3 },
+      { text: "開始懷疑這個決定，傾向回頭", score: 4 },
     ],
   },
   {
-    text: "你訂好下個月的日本自由行，機票飯店都付清了，期待已久。出發前兩週看到新聞「該城市最近多起抗議事件，社群上討論升溫」，你會：",
+    text: "你訂好下個月出國自由行，機票飯店都付清了，期待已久。出發前兩週看到新聞「該城市最近多起抗議事件，社群上討論升溫」，你會：",
     options: [
       { text: "照原計畫去，注意一下情況就好", score: 1 },
       { text: "行程小幅調整避開抗議區域，繼續去", score: 2 },
@@ -230,8 +230,7 @@ function showResult(scores) {
     dim2: getDimLevel(scores.dim2),
     dim3: getDimLevel(scores.dim3),
   };
-  const combo =
-    combinations[`${levels.dim1}_${levels.dim2}_${levels.dim3}`];
+  const combo = combinations[`${levels.dim1}_${levels.dim2}_${levels.dim3}`];
 
   document.getElementById("result-title").textContent = combo.title;
   document.getElementById("result-dims").innerHTML = [
@@ -251,7 +250,10 @@ function showResult(scores) {
 function computeDimScore(startIdx) {
   return answers
     .slice(startIdx, startIdx + 4)
-    .reduce((sum, idx, i) => sum + questions[startIdx + i].options[idx].score, 0);
+    .reduce(
+      (sum, idx, i) => sum + questions[startIdx + i].options[idx].score,
+      0,
+    );
 }
 
 async function handleSubmit() {
