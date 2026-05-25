@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>投資情緒壓力測驗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="intro">
+      <h1>投資情緒壓力測驗</h1>
+      <p>測驗包含 8 道題目，評估你在市場波動時的情緒反應與壓力程度。</p>
+      <p>填寫需約 3 分鐘，答案沒有對錯，請依照直覺作答。</p>
+      <button id="start-btn">開始測驗</button>
+    </div>
+
+    <div id="survey" hidden>
+      <div id="progress-bar"><div id="progress-fill"></div></div>
+      <p id="progress-text"></p>
+      <div id="question-container"></div>
+      <div id="nav">
+        <button id="prev-btn">上一題</button>
+        <button id="next-btn">下一題</button>
+        <button id="submit-btn" hidden>送出結果</button>
+      </div>
+      <p id="error-msg" hidden></p>
+    </div>
+
+    <div id="result" hidden>
+      <h2 id="result-title"></h2>
+      <p id="result-score"></p>
+      <p id="result-desc"></p>
+    </div>
+  </div>
+
+  <script src="../../shared/sheets.js"></script>
+  <script src="survey.js"></script>
+</body>
+</html>
