@@ -86,15 +86,34 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 }
 
 #result { text-align: center; }
-#result-dims { margin: 12px 0 16px; }
-.dim-score { font-size: 0.95rem; color: #555; margin-bottom: 4px; }
-#result-desc { font-size: 1rem; color: #444; max-width: 480px; margin: 0 auto; text-align: left; }
-#result-desc p { margin-bottom: 12px; }
-.borderline-note {
-  font-size: 0.9rem;
-  color: #b26a00;
-  background: #fff7e6;
-  padding: 8px 12px;
-  border-radius: 6px;
-  border-left: 3px solid #ffa000;
+#result-dims { margin: 16px 0 20px; }
+
+.dim-row { margin-bottom: 20px; text-align: left; }
+.dim-header { font-size: 0.95rem; color: #333; margin-bottom: 8px; }
+.dim-header strong { color: #1a1a1a; }
+.dim-track {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(to right, #a5d6a7 0%, #a5d6a7 46%, #ffcc80 46%, #ffcc80 100%);
 }
+.dim-marker {
+  position: absolute;
+  top: -5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  border: 3px solid #fff;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+.dim-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #888;
+  margin-top: 6px;
+}
+
+#result-desc { font-size: 1rem; color: #444; max-width: 480px; margin: 0 auto; text-align: left; line-height: 1.7; }

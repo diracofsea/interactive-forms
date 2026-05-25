@@ -77,9 +77,9 @@ const questions = [
   },
   // 面向三：計畫紀律 / 信念持守度（Q9–Q12）
   {
-    text: "你研究許久後決定要轉職到某個新領域，已經開始準備（學新技能、聯絡業界人脈）。最近有兩個朋友都跟你說「現在工作變難找，要不要再想想」，你會：",
+    text: "你思考了好久，終於決定要轉職，已經開始學習新工作需要的技能和考證照。但最近剛好有兩個朋友都說「現在工作變難找」，你會：",
     options: [
-      { text: "謝謝提醒，繼續按原計畫執行", score: 1 },
+      { text: "不去多想，繼續按原計畫執行", score: 1 },
       { text: "認真聽完，覺得沒新理由就照舊", score: 2 },
       { text: "暫停腳步，重新評估是否要轉", score: 3 },
       { text: "開始懷疑這個決定，傾向回頭", score: 4 },
@@ -95,7 +95,7 @@ const questions = [
     ],
   },
   {
-    text: "你的手機還能用，最近沒打算換。朋友傳訊「某品牌旗艦機特價，比平常便宜 8 千，限三天，這價格之後不會再有了」，你會：",
+    text: "你的手機還能用，最近沒打算換。但看到「某品牌旗艦機特價，比平常便宜 8 千，限三天，這價格之後不會再有了」，你會：",
     options: [
       { text: "婉拒，原本就不需要", score: 1 },
       { text: "看一下價格，雖然心動但不買", score: 2 },
@@ -104,28 +104,28 @@ const questions = [
     ],
   },
   {
-    text: "你維持某種飲食習慣（例如間歇性斷食）一年多，體重和精神狀況都不錯。最近一篇「最新研究：這種飲食方式長期會傷身體」的文章被瘋傳，朋友也轉給你看，你會：",
+    text: "你維持某種飲食習慣（例如間歇性斷食）一年多，體重和精神狀況都不錯。最近一篇「這種飲食方式無效又傷身體，改成XXX效果輕鬆超越」的文章被瘋傳，你會：",
     options: [
       { text: "繼續執行，自己身體狀況最清楚", score: 1 },
       { text: "看一下研究內容，沒新證據就照舊", score: 2 },
-      { text: "暫時調整飲食方式，再觀察一陣子", score: 3 },
-      { text: "馬上停止，改用新方法比較安心", score: 4 },
+      { text: "暫時停止斷食，觀察一陣子", score: 3 },
+      { text: "改用新方法試試看", score: 4 },
     ],
   },
 ];
 
 // 三個面向各 4 題，每題 1-4 分 → 各面向分數 4-16
 // 二分法：4-9 = low（穩），10-16 = high（敏感/脆弱）
-// 邊界註記：分數 9 或 10 屬「邊界值」，提醒使用者
+const DIM_MIN = 4;
+const DIM_MAX = 16;
 const DIM_THRESHOLD = 10; // >= 10 為 high
-const BORDERLINE_RANGE = [9, 10];
 
 function getDimLevel(score) {
   return score >= DIM_THRESHOLD ? "high" : "low";
 }
 
-function isBorderline(score) {
-  return score >= BORDERLINE_RANGE[0] && score <= BORDERLINE_RANGE[1];
+function scoreToPct(score) {
+  return ((score - DIM_MIN) / (DIM_MAX - DIM_MIN)) * 100;
 }
 
 const dimLabels = {
@@ -149,8 +149,8 @@ const combinations = {
     desc: "喜歡追蹤新聞、市場動態，但收完資訊還是會回到原計畫。表面看起來焦慮，實際決策卻很穩。挺健康的組合。建議：意識到消息其實對你的決策影響不大，可以省下看新聞的時間。",
   },
   low_high_high: {
-    title: "FOMO 追逐型",
-    desc: "不怕跌但很容易被熱門話題、社群熱潮拉走，常常追高買在山頂。建議：設定「冷靜期規則」——看到任何熱門趨勢至少等 1–2 週、看過 3 個以上不同立場的分析後才行動，並大幅減少社群投資內容的暴露。",
+    title: "乘風破浪型",
+    desc: "跟隨社群熱潮，追求大漲的刺激感，常常追高買在山頂。建議：設定「冷靜期規則」——看到任何熱門趨勢至少等 1–2 週、看過 3 個以上不同立場的分析後才行動，並大幅減少社群投資內容的暴露。",
   },
   high_low_low: {
     title: "穩健保守型",
@@ -161,11 +161,11 @@ const combinations = {
     desc: "沒有外在消息壓力，但會自己想像虧損然後改策略，反覆操作反而虧更多。建議：白紙黑字寫下投資原則和「絕對不做」的清單，找信任的人定期 review，避免在情緒高峰時做決定。",
   },
   high_high_low: {
-    title: "焦慮但守住型",
+    title: "咬牙守住型",
     desc: "看新聞會心情起伏、害怕損失，但最終還是會堅持原本計畫。心理上比較辛苦，但行為層面穩。建議：減少看盤與看新聞頻率，降低不必要的情緒消耗。被動投資工具（指數 ETF、定期定額）特別適合你。",
   },
   high_high_high: {
-    title: "全方位脆弱型",
+    title: "經典散戶標準型",
     desc: "風險最高的組合：怕痛、易被消息影響、計畫又容易動搖。在市場極端時很可能恐慌賣出 + 後悔錯失反彈 + FOMO 追高的連環錯誤。強烈建議：先用紙上交易或極小額度練習心態，投資金額嚴格控制在「全賠也不影響生活」的範圍，並考慮把決策權交給被動策略或專業顧問。",
   },
 };
@@ -216,8 +216,19 @@ function renderQuestion() {
 function dimRow(dimKey, score, level) {
   const meta = dimLabels[dimKey];
   const levelText = meta[level];
-  const borderlineMark = isBorderline(score) ? " ⚠️ 邊界值" : "";
-  return `<p class="dim-score">${meta.name}：${score} 分 — ${levelText}${borderlineMark}</p>`;
+  const pct = scoreToPct(score);
+  return `
+    <div class="dim-row">
+      <div class="dim-header"><strong>${meta.name}</strong>：${score} 分 — ${levelText}</div>
+      <div class="dim-track">
+        <div class="dim-marker" style="left: ${pct}%"></div>
+      </div>
+      <div class="dim-scale">
+        <span>${meta.low}</span>
+        <span>${meta.high}</span>
+      </div>
+    </div>
+  `;
 }
 
 function showResult(scores) {
@@ -239,12 +250,7 @@ function showResult(scores) {
     dimRow("dim3", scores.dim3, levels.dim3),
   ].join("");
 
-  const anyBorderline = Object.values(scores).some(isBorderline);
-  const borderlineNote = anyBorderline
-    ? `<p class="borderline-note">⚠️ 你在邊界值附近，分類可能在不同情境下浮動，描述僅供參考。</p>`
-    : "";
-  document.getElementById("result-desc").innerHTML =
-    `<p>${combo.desc}</p>${borderlineNote}`;
+  document.getElementById("result-desc").textContent = combo.desc;
 }
 
 function computeDimScore(startIdx) {
