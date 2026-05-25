@@ -86,5 +86,6 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 }
 
 #result { text-align: center; }
-#result-score { font-size: 1rem; color: #888; margin-bottom: 8px; }
+#result-dims { margin: 12px 0 16px; }
+.dim-score { font-size: 0.95rem; color: #555; margin-bottom: 4px; }
 #result-desc { font-size: 1rem; color: #444; max-width: 440px; margin: 0 auto; }
